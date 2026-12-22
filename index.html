@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low Tide Sound</title>
+<meta name="claude:search" content="Website for a two-person Dublin sound engineering company. Visitors mix the sound of an illustrated Dublin Bay scene with five faders, compare a raw and a finished recording, read about services and write an enquiry. Coral sky, deep teal sea, wide bold lettering.">
+<meta name="description" content="Live sound, location recording and audio post-production in Dublin, for films, podcasts, bands and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Dublin Bay at first light: coral sky, teal sea, red and white chimney stripes, one yellow for controls */
+:root{color-scheme:light;--ink:#0a2e36;--sea:#176470;--sky:#ff906c;--haze:#ffdcb0;--sun:#ffcb3d;--red:#d2303b;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:Anybody,"Arial Black",system-ui,sans-serif;font-weight:800;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,50px)}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+button,.btn{font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;min-height:46px;padding:12px 20px;border:0;border-radius:6px;cursor:pointer;color:var(--ink);background:var(--sun);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(#ff8661,var(--sky) 30%,var(--haze) 72%)}
+nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);padding:14px max(5vw,18px);max-width:1376px;margin:auto}
+nav .name{font-size:19px;margin-right:auto;text-decoration:none}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:not(.name):hover{text-decoration:underline;text-underline-offset:5px}
+.say{padding:clamp(18px,3vw,44px) max(5vw,18px) 0}
+.say .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(32px,5vw,62px)}
+.say p{font-size:clamp(17px,1.5vw,19px);max-width:42ch}
+#scene{display:block;width:100%;height:clamp(290px,39vw,560px);margin-top:6px}
+.desk{background:var(--ink);color:#fff;padding:0 max(5vw,18px) 34px}
+#wave{display:block;width:100%;height:46px}
+.desk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px 56px;align-items:center}
+.desk h2{font-size:clamp(23px,2.6vw,32px)}
+.desk p{margin:10px 0 18px;color:#cfe3e4}
+.desk .hint{font-size:14px;margin:14px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.ghost{background:#1b4a53;color:#fff}.ghost:hover{background:#276069}
+.faders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.f{display:grid;justify-items:center;gap:8px;font-weight:600;font-size:15px}
+.f input{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:52px;height:168px;margin:0;cursor:grab;touch-action:none;border-radius:6px;
+background:linear-gradient(90deg,transparent 23px,#02161b 23px 29px,transparent 29px),repeating-linear-gradient(#0000 0 15px,#3f6a72 15px 17px) center/40px 100% no-repeat}
+.f input::-webkit-slider-runnable-track{width:52px;height:100%;background:none}
+.f input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:30px;border-radius:5px;background:linear-gradient(#fff 0 12px,var(--red) 12px 17px,#dfe6e6 17px);box-shadow:0 5px 0 #02161b}
+.f input::-moz-range-track{background:none}
+.f input::-moz-range-thumb{width:52px;height:30px;border:0;border-radius:5px;background:linear-gradient(#fff 0 12px,var(--red) 12px 17px,#dfe6e6 17px);box-shadow:0 5px 0 #02161b}
+.f input:focus-visible{outline-color:var(--sun)}
+@media(max-width:760px){.say .in,.desk .in{grid-template-columns:minmax(0,1fr)}nav .far{display:none}.faders{order:-1}.f input{height:138px}.desk p{margin:8px 0 14px}}
+</style>
+<header class="hero" id="top">
+<nav aria-label="Main"><a class="name" href="#top">Low Tide Sound</a><a class="far" href="#services">Services</a><a href="#listen">Listen</a><a class="far" href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="say"><div class="in">
+<h1>Half of what you see is what you hear</h1>
+<p>We record, mix and run sound in Dublin for short films, podcasts, bands and live events.</p>
+</div></div>
+<svg id="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Early morning on Dublin Bay: the Poolbeg chimneys across the water, a green train on the sea wall and a sound recordist walking the promenade with a boom microphone">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4f9a9c"/><stop offset="1" stop-color="#125462"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#0a2e36" stop-opacity="0"/><stop offset=".6" stop-color="#0a2e36"/></linearGradient>
+<g id="stack"><path d="M-13 0 L-9 -218 H9 L13 0Z" fill="#c9756a"/><path d="M3 0 V-218 H9 L13 0Z" fill="#a4555a"/>
+<path d="M-9 -218H9L9.7 -200H-9.7Z M-10 -182H10L10.4 -164H-10.4Z M-10.7 -146H10.7L11 -128H-11Z" fill="#d2303b"/><path d="M-9.7 -200H9.7L10 -182H-10Z M-10.4 -164H10.4L10.7 -146H-10.7Z" fill="#fff4ea"/></g>
+</defs>
+<circle cx="1010" cy="262" r="62" fill="#fff3cf"/>
+<g fill="#ffe9cc" opacity=".8"><path d="M130 130q30-34 74-20q32-34 76-6q52-8 62 26z"/><path d="M1130 96q26-26 60-14q36-24 66 4q40-2 44 22H1118z"/></g>
+<path d="M0 330V268Q90 222 190 236Q290 214 380 268Q470 300 560 318V330Z" fill="#d9958a"/>
+<path d="M560 330V306H640V290H700V302H742V284H780V330ZM888 330V296H950V310H1040V300H1090V330Z" fill="#b9777a"/>
+<path d="M1040 330V318L1440 304V330Z" fill="#cf8c84"/>
+<use href="#stack" x="806" y="330"/><use href="#stack" x="858" y="330"/>
+<rect y="328" width="1440" height="150" fill="url(#gs)"/>
+<path d="M948 334h124l-18 12h30l-40 14h22l-36 16h10l-34 22-34-22h10l-36-16h22l-40-14h30z" fill="#fff0c4" opacity=".75"/>
+<g id="waves" fill="none" stroke="#d6efe9" stroke-width="4" stroke-linecap="round"></g>
+<g id="gulls" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></g>
+<rect y="452" width="1440" height="60" fill="#6d7f80"/><rect y="452" width="1440" height="9" fill="#a9b5b0"/>
+<path d="M0 482H1440M70 461V482M210 461V482M350 461V482M490 461V482M630 461V482M770 461V482M910 461V482M1050 461V482M1190 461V482M1330 461V482M140 482V512M280 482V512M420 482V512M560 482V512M700 482V512M840 482V512M980 482V512M1120 482V512M1260 482V512M1400 482V512" stroke="#566869" stroke-width="3"/>
+<g id="train" transform="translate(150 0)"></g>
+<rect y="508" width="1440" height="112" fill="#e9b98f"/><rect y="508" width="1440" height="8" fill="#f8d6ad"/><path d="M0 570H1440" stroke="#cf9a78" stroke-width="3"/>
+<g id="posts" stroke="#0a2e36" stroke-width="6" stroke-linecap="round"></g>
+<ellipse id="shade" cx="0" cy="594" rx="54" ry="7" fill="#b97f66"/>
+<g id="man" transform="translate(620 592)"><g id="flip">
+<g id="l2" transform="rotate(-14 0 -72)"><path d="M0-72V-6h15" fill="none" stroke="#0c3a45" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="l1" transform="rotate(14 0 -72)"><path d="M0-72V-6h15" fill="none" stroke="#0a2e36" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M-19-138Q0-150 18-138L25-58H-25Z" fill="#ffcb3d"/><path d="M-19-138Q-9-146-4-145L-9-58H-25Z" fill="#dfa31f"/>
+<path d="M-24-104L170-226" stroke="#0a2e36" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M160-234q8-14 24-10l36 12q14 8 8 20t-22 10l-36-12q-14-6-10-20z" fill="#6b5a57"/><path d="M168-240l-5-9m20 7l0-11m18 14l5-10m13 16l10-6m-6 19l9 5m-24 6l1 10m-19-14l-5 10m-15-16l-9 7" stroke="#6b5a57" stroke-width="5" stroke-linecap="round"/>
+<path d="M8-128L38-142" stroke="#dfa31f" stroke-width="13" stroke-linecap="round"/><path d="M-10-126L-6-108" stroke="#dfa31f" stroke-width="13" stroke-linecap="round"/>
+<circle cx="4" cy="-164" r="17" fill="#f0b48f"/><path d="M-14-162q-3-24 18-24q18 0 18 15q-16 3-22-4q-2 10-14 13z" fill="#4a2b25"/>
+<path d="M-6-183Q5-193 16-183" fill="none" stroke="#d2303b" stroke-width="6"/><rect x="-7" y="-174" width="13" height="20" rx="6" fill="#d2303b"/>
+</g></g>
+<rect id="dark" width="1440" height="620" fill="url(#gd)" opacity="0"/>
+<g id="rain" stroke="#e8f6f6" stroke-width="3" stroke-linecap="round" opacity="0"></g>
+</svg>
+<div class="desk"><canvas id="wave" aria-hidden="true"></canvas><div class="in">
+<div><h2>Mix this scene yourself</h2><p>Every fader adds a sound and changes the picture. This is the job, on a small scale.</p>
+<div class="row"><button id="play" type="button" aria-pressed="false">Turn the sound on</button><button class="ghost" type="button" data-p="0,45,0,60,45">Calm</button><button class="ghost" type="button" data-p="95,95,0,30,0">Storm</button><button class="ghost" type="button" data-p="0,30,95,75,25">Commute</button><button class="ghost" type="button" data-p="0,0,0,0,0">Silence</button></div>
+<p class="hint">Can't hear anything? Check that your phone isn't on silent.</p></div>
+<div class="faders" id="faders"></div>
+</div></div>
+</header>
+
+<main>
+<style>
+#services{background:var(--white)}
+.sv{list-style:none;margin:clamp(24px,4vw,52px) 0 0;padding:0}
+.sv li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px 40px;padding:26px 0;border-top:3px solid var(--ink)}
+.sv li:last-child{border-bottom:3px solid var(--ink)}
+.sv h3{font-size:clamp(23px,2.5vw,31px)}
+.sv p:last-child{color:#3c5b61}
+@media(max-width:820px){.sv li{grid-template-columns:minmax(0,1fr);padding:22px 0}}
+</style>
+<section class="band" id="services"><div class="in">
+<h2>What you can book us for</h2>
+<ul class="sv">
+<li><h3>Location sound</h3><p>Boom and radio mics on your set, with clean dialogue, room tone and wild tracks labelled for the edit.</p><p>For short films, documentaries, interviews and student productions.</p></li>
+<li><h3>Audio post</h3><p>Dialogue clean-up, sound effects, foley and a final mix, delivered to the spec your festival or platform asks for.</p><p>For films, ads, animation and online video.</p></li>
+<li><h3>Live sound</h3><p>Setup, soundcheck, front of house and pack-down, with the stage plan agreed before the day.</p><p>For gigs, plays, talks, college events and parties.</p></li>
+<li><h3>Podcasts and voice</h3><p>Recording at your place or ours, then editing, levelling and export, ready to publish.</p><p>For new shows, regular series and voiceover.</p></li>
+</ul></div></section>
+
+<style>
+#listen{background:var(--sun)}
+#listen .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px 60px;align-items:center}
+#listen p{margin:16px 0 22px}
+.tape{background:var(--ink);border-radius:10px;padding:clamp(16px,2.5vw,30px);color:#fff}
+#ab{display:block;width:100%;height:clamp(150px,20vw,240px)}
+.sw{display:grid;grid-template-columns:1fr 1fr;background:#02161b;border-radius:8px;padding:5px;gap:5px;margin-top:18px}
+.sw button{justify-content:center;background:none;color:#fff}.sw button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tape small{display:block;font-size:15px;margin-top:14px;min-height:3em;color:#cfe3e4}
+@media(max-width:820px){#listen .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="listen"><div class="in">
+<div><h2>Hear the difference a mix makes</h2><p>One guitar part, two versions. Press play, then switch between them while it runs.</p><button id="abplay" type="button" style="background:var(--ink);color:#fff">Play the guitar</button></div>
+<div class="tape"><canvas id="ab" role="img" aria-label="Waveform of the guitar recording"></canvas>
+<div class="sw"><button type="button" id="raw" aria-pressed="true">As recorded</button><button type="button" id="fin" aria-pressed="false">Finished mix</button></div>
+<small id="abnote" aria-live="polite"></small></div>
+</div></section>
+
+<style>
+#how{background:var(--sea);color:#fff}
+.tl{list-style:none;margin:clamp(26px,4vw,52px) 0 0;padding:16px 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;background:repeating-linear-gradient(90deg,#ffffff2e 0 2px,#0000 2px calc(100%/12))}
+.tl li{border-radius:6px;padding:16px 18px 18px;color:var(--ink);background:var(--haze)}
+.tl li:nth-child(1){grid-column:1/6}.tl li:nth-child(2){grid-column:3/8;background:var(--sun)}.tl li:nth-child(3){grid-column:6/11;background:#fff}.tl li:nth-child(4){grid-column:8/13;background:var(--sky)}
+.tl h3{font-size:22px;margin-bottom:6px}
+@media(max-width:820px){.tl li:nth-child(1){grid-column:1/11}.tl li:nth-child(2){grid-column:2/12}.tl li:nth-child(3){grid-column:2/13}.tl li:nth-child(4){grid-column:3/13}}
+</style>
+<section class="band" id="how"><div class="in"><h2>How a job runs</h2>
+<ol class="tl">
+<li><h3>Talk</h3><p>You tell us what it is, where it is and when. We reply with a plan and a price.</p></li>
+<li><h3>Plan</h3><p>We look at the venue, script or edit, and choose the gear to suit.</p></li>
+<li><h3>Record</h3><p>We turn up early, test everything and back up before we leave.</p></li>
+<li><h3>Mix and deliver</h3><p>You get a draft to listen to, send your notes, and we finish the files.</p></li>
+</ol></div></section>
+
+<style>
+#about{display:grid;grid-template-columns:1fr 1fr;position:relative}
+#about>div{padding:clamp(48px,7vw,100px) max(5vw,18px)}
+.lft{background:var(--sky)}.rgt{background:var(--ink);color:#fff}
+#about h2{grid-column:1/-1;background:var(--haze);padding:clamp(40px,5vw,70px) max(5vw,18px) clamp(26px,3vw,40px)}
+#about h3{font-size:clamp(25px,3.4vw,42px);margin:22px 0 12px}
+#about svg{width:clamp(110px,15vw,180px);display:block}
+@media(max-width:640px){#about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><h2>Two of us, one stereo pair</h2>
+<div class="lft"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#0a2e36"/><circle cx="60" cy="60" r="46" fill="#176470"/><path d="M60 14a46 46 0 0 1 0 92z" fill="#125462"/><circle cx="60" cy="60" r="18" fill="#ffcb3d"/><path d="M60 42a18 18 0 0 1 0 36z" fill="#dfa31f"/></svg>
+<h3>Matthew Hassett</h3><p>Left channel. Matthew is a final-year media student at Griffith College Dublin, moving into sound engineering.</p></div>
+<div class="rgt"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffdcb0"/><circle cx="60" cy="60" r="46" fill="#ff906c"/><path d="M60 14a46 46 0 0 1 0 92z" fill="#e6734f"/><circle cx="60" cy="60" r="18" fill="#d2303b"/><path d="M60 42a18 18 0 0 1 0 36z" fill="#a8222d"/></svg>
+<h3>Partner name</h3><p>Right channel. A fellow Griffith College student and co-founder. Their name and a few lines about them go here.</p></div>
+</section>
+
+<style>
+#contact{background:linear-gradient(var(--haze),#ffc99a)}
+#contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:30px 64px}
+#contact .mail{font-weight:700;font-size:clamp(17px,1.7vw,21px);overflow-wrap:anywhere;display:inline-block;padding:10px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:grid;gap:6px;font-weight:600}.w{grid-column:1/-1}
+form :is(input,select,textarea){font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:11px 12px;min-height:48px;width:100%}
+#sent{min-height:1.6em}
+footer{background:var(--ink);color:#fff}
+footer::before{content:"";display:block;height:18px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,#fff4ea 60px 120px)}
+footer .in{padding:34px max(5vw,18px);display:flex;flex-wrap:wrap;gap:10px 40px;align-items:baseline;max-width:1376px}
+footer .name{font-size:22px;margin-right:auto}footer p{color:#cfe3e4;font-size:15px}
+@media(max-width:820px){#contact .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="in">
+<div><h2>Tell us about your project</h2><p style="margin-top:16px">Rough details are fine. This writes the email for you, and you send it from your own account.</p><a class="mail" href="mailto:hello@matthewhassett.com">hello@matthewhassett.com</a></div>
+<form id="brief">
+<label for="kind">What is it?<select id="kind"><option>Location sound</option><option>Audio post</option><option>Live sound</option><option>Podcast or voice</option><option>Something else</option></select></label>
+<label for="when">When?<input id="when" placeholder="Mid-February"></label>
+<label class="w" for="more">What should we know?<textarea id="more" rows="4" placeholder="Eight-minute short, two actors, one day indoors in Rathmines"></textarea></label>
+<div class="row w"><button type="submit" style="background:var(--ink);color:#fff">Open in email</button><button type="button" id="copy">Copy the message</button></div>
+<p class="w" id="sent" role="status"></p>
+</form></div></section>
+</main>
+<footer><div class="in"><span class="name">Low Tide Sound</span><p>Dublin, Ireland</p><p>Draft site: the company name and email address are placeholders.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
+const CH=['Rain','Sea','Train','Steps','Gulls'];let lv=[0,.45,.6,.6,.45],on=false,seen=true;
+$('faders').innerHTML=CH.map((n,i)=>`<label class="f" for="f${i}"><input id="f${i}" type="range" min="0" max="100" value="${lv[i]*100}">${n}</label>`).join('');
+
+/* picture */
+$('waves').innerHTML=Array.from({length:26},(_,i)=>{const y=346+(i%6)*18,x=(i*197)%1400,w=30+(i*37)%60;return`<path d="M${x} ${y}q${w/4}-7 ${w/2} 0t${w/2} 0"/>`}).join('');
+$('gulls').innerHTML=[[480,120],[560,176],[700,96],[930,130],[1090,190],[390,206],[1220,150]].map(([x,y])=>`<path data-x="${x}" data-y="${y}" transform="translate(${x} ${y})" d="M-24-6Q-12-16 0 0Q12-16 24-6"/>`).join('');
+$('train').innerHTML=[0,1,2].map(c=>`<g transform="translate(${c*246} 0)"><rect y="384" width="240" height="66" rx="9" fill="#2f9e57"/><rect y="428" width="240" height="22" rx="6" fill="#1d6f3d"/><rect y="424" width="240" height="6" fill="#ffcb3d"/>${[16,58,140,182].map(x=>`<rect x="${x}" y="396" width="34" height="22" rx="3" fill="#fff1c2"/>`).join('')}<rect x="101" y="394" width="30" height="50" rx="3" fill="#1d6f3d"/><rect x="106" y="398" width="20" height="20" fill="#fff1c2"/><path d="M28 452h50M162 452h50" stroke="#0a2e36" stroke-width="9" stroke-linecap="round"/></g>`).join('');
+$('posts').innerHTML='<path d="M0 536H1440" stroke-width="4"/><path d="M0 556H1440" stroke-width="4"/>'+Array.from({length:19},(_,i)=>`<path d="M${i*80} 530V578"/>`).join('');
+$('rain').innerHTML=Array.from({length:90},()=>{const x=rnd(0,1500),y=rnd(-620,620);return`<path d="M${x} ${y}l-8 32"/>`}).join('');
+
+/* sound: everything is made in the browser, no audio files */
+let ac,out,scene,an,noise,brown,g={},abBus;
+const mk=(fn,s=4)=>{const b=ac.createBuffer(1,ac.sampleRate*s,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(fn){l=(l+.02*w)/1.02;d[i]=l*3.4}else d[i]=w}return b};
+const node=(t,o={})=>{const n=ac['create'+t]();for(const k in o)n[k].value!==undefined&&typeof n[k]==='object'?n[k].value=o[k]:n[k]=o[k];return n};
+const chain=(...n)=>{n.reduce((a,b)=>(a.connect(b),b));return n[0]};
+const loop=b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.start();return s};
+function audio(){
+ if(!ac){
+  ac=new(window.AudioContext||webkitAudioContext)();noise=mk(0);brown=mk(1);
+  out=node('Gain',{gain:.9});an=ac.createAnalyser();an.fftSize=1024;chain(out,ac.createDynamicsCompressor(),an,ac.destination);
+  scene=node('Gain',{gain:0});scene.connect(out);abBus=node('Gain',{gain:.9});abBus.connect(out);
+  g.rain=node('Gain',{gain:0});chain(loop(noise),node('BiquadFilter',{type:'highpass',frequency:900}),node('BiquadFilter',{type:'lowpass',frequency:6500}),g.rain,scene);
+  g.sea=node('Gain',{gain:0});chain(loop(brown),node('BiquadFilter',{type:'lowpass',frequency:700}),g.sea,scene);
+  g.foam=node('Gain',{gain:0});chain(loop(noise),node('BiquadFilter',{type:'bandpass',frequency:1500,Q:.4}),g.foam,scene);
+  g.train=node('Gain',{gain:0});g.tp=ac.createStereoPanner();chain(loop(brown),node('BiquadFilter',{type:'lowpass',frequency:420}),g.train,g.tp,scene);
+  const hum=node('Oscillator',{type:'sawtooth',frequency:92}),hg=node('Gain',{gain:.09});hum.start();chain(hum,node('BiquadFilter',{type:'lowpass',frequency:500}),hg,g.train);
+ }
+ if(ac.state!=='running')ac.resume();
+}
+const hit=(f,q,len,vol,pan,dest=scene)=>{const t=ac.currentTime,s=ac.createBufferSource(),e=ac.createGain(),p=ac.createStereoPanner();s.buffer=noise;p.pan.value=Math.max(-1,Math.min(1,pan));e.gain.setValueAtTime(vol,t);e.gain.exponentialRampToValueAtTime(.0008,t+len);chain(s,node('BiquadFilter',{type:'bandpass',frequency:f,Q:q}),e,p,dest);s.start(t,rnd(0,3),len+.05)};
+const step=x=>{if(!live())return;hit(rnd(420,560),1.2,.09,lv[3]*1.5,x);setTimeout(()=>live()&&hit(rnd(1900,2600),.8,.07,lv[3]*.45,x),45)};
+const gull=()=>{const n=2+(Math.random()*4|0),pan=rnd(-.8,.8),b=rnd(950,1250);for(let i=0;i<n;i++){const t=ac.currentTime+i*.27,o=ac.createOscillator(),e=ac.createGain(),p=ac.createStereoPanner();o.type='sawtooth';o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*1.55,t+.06);o.frequency.exponentialRampToValueAtTime(b*.85,t+.22);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(lv[4]*.13,t+.04);e.gain.linearRampToValueAtTime(0,t+.23);p.pan.value=pan;chain(o,node('BiquadFilter',{type:'bandpass',frequency:2100,Q:1.6}),e,p,scene);o.start(t);o.stop(t+.25)}};
+const live=()=>on&&seen&&ac&&ac.state==='running';
+const setOn=v=>{on=v;if(v){audio();stopAB()}if(ac)scene.gain.setTargetAtTime(v&&seen?1:0,ac.currentTime,.12);$('play').textContent=v?'Turn the sound off':'Turn the sound on';$('play').setAttribute('aria-pressed',v)};
+$('play').onclick=()=>setOn(!on);
+$('faders').addEventListener('input',e=>{lv[+e.target.id[1]]=e.target.value/100;if(!on)setOn(true)});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{b.dataset.p.split(',').forEach((v,i)=>{lv[i]=v/100;$('f'+i).value=v});if(!on)setOn(true)});
+const heroWatch=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(ac)scene.gain.setTargetAtTime(on&&seen?1:0,ac.currentTime,.3)});heroWatch.observe($('top'));
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():(on||src)&&ac.resume()});
+
+/* one loop drives picture and sound together, so they stay in sync */
+let T=0,last=0,mx=620,dir=1,ph=0,tx=150,rest=0,clack=0,nextG=2;
+const cv=$('wave'),cx=cv.getContext('2d'),buf=new Uint8Array(1024);
+function frame(now){
+ requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!seen&&!src)return;T+=dt;
+ if(seen){
+ const swell=.55+.45*Math.sin(T*.75);
+ if(lv[3]>.02){const k=ph;ph+=dt*2;if(Math.floor(k)!==Math.floor(ph))step((mx-720)/500);mx+=dir*dt*62;if(mx>800)dir=-1;if(mx<540)dir=1}
+ if(lv[2]>.02||tx>-760&&tx<1480&&tx!==150){if(rest>0)rest-=dt;else{tx+=dt*270;clack-=dt;if(clack<0&&tx>-760&&tx<1460){clack=.62;if(live()){const p=(tx+370-720)/900,v=lv[2]*near();hit(170,1.5,.12,v*1.6,p);setTimeout(()=>live()&&hit(150,1.5,.12,v*1.3,p),120)}}if(tx>1500){tx=-780;rest=2.5}}}
+ if((nextG-=dt)<0){nextG=rnd(1.8,4.6)/(lv[4]+.3);if(live()&&lv[4]>.03)gull()}
+ if(ac){const s=(p,v)=>p.setTargetAtTime(v,ac.currentTime,.08);s(g.rain.gain,lv[0]**1.5*.2);s(g.sea.gain,lv[1]*.55*(.35+.65*swell));s(g.foam.gain,lv[1]**2*.12*swell**3);s(g.train.gain,lv[2]*near()*1.3);s(g.tp.pan,Math.max(-1,Math.min(1,(tx-350)/900)))}
+ $('rain').setAttribute('opacity',Math.min(1,lv[0]*1.1));$('dark').setAttribute('opacity',lv[0]*.5);
+ $('gulls').childNodes.forEach((e,i)=>{e.setAttribute('opacity',lv[4]*7>i+.3?1:0)});
+ $('waves').setAttribute('opacity',.15+lv[1]*.85);
+ if(!still){
+  $('waves').childNodes.forEach((e,i)=>e.setAttribute('transform',`translate(${Math.sin(T*.6+i)*16} ${Math.sin(T*1.5+i*1.7)*lv[1]*9})`));
+  $('rain').setAttribute('transform',`translate(${-(T*150%155)} ${T*900%620})`);
+  $('gulls').childNodes.forEach((e,i)=>e.setAttribute('transform',`translate(${+e.dataset.x+Math.sin(T*.35+i)*60} ${+e.dataset.y+Math.sin(T*.8+i*2)*14}) scale(1 ${.75+.45*Math.sin(T*4+i)})`));
+  $('train').setAttribute('transform',`translate(${tx} 0)`);
+  const a=lv[3]>.02?Math.cos(ph*Math.PI)*22:5;$('l1').setAttribute('transform',`rotate(${a} 0 -72)`);$('l2').setAttribute('transform',`rotate(${-a} 0 -72)`);
+  $('man').setAttribute('transform',`translate(${mx} ${592-Math.abs(Math.sin(ph*Math.PI))*4})`);$('flip').setAttribute('transform',`scale(${dir} 1)`);
+ }
+ $('shade').setAttribute('cx',still?620:mx);
+ const w=cv.clientWidth*2,h=92;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.clearRect(0,0,w,h);cx.strokeStyle='#ffcb3d';cx.lineWidth=4;cx.beginPath();
+ if(live())an.getByteTimeDomainData(buf);else buf.fill(128);
+ for(let i=0;i<256;i++)cx.lineTo(i/255*w,h/2+Math.max(-42,Math.min(42,(buf[i*3]-128)*.8)));cx.stroke();
+ }
+ mixv+=((fin?1:0)-mixv)*Math.min(1,dt*9);drawAB();
+}
+const near=()=>Math.max(0,1-Math.abs(tx+370-720)/1150)**1.3;
+
+/* before and after */
+const SR=22050,LEN=9.6,N=SR*LEN|0,notes=new Float32Array(N);
+[[0,50],[.3,57],[.6,62],[.9,66],[1.2,69],[1.5,66],[1.8,62],[2.1,57],[2.4,47],[2.7,54],[3,59],[3.3,62],[3.6,66],[3.9,62],[4.2,59],[4.5,54],[4.8,43],[5.1,50],[5.4,55],[5.7,59],[6,62],[6.3,67],[6.6,62],[6.9,59],[7.2,45],[7.5,52],[7.8,57],[8.1,61],[8.4,64],[8.7,61],[9,57]].forEach(([t,m])=>{
+ const p=Math.round(SR/(440*2**((m-69)/12))),r=new Float32Array(p).map(()=>Math.random()*2-1);let y=0;for(let i=0;i<p;i++)r[i]=y+=(r[i]-y)*.55;
+ for(let i=0,s=t*SR|0;i<SR*2.4;i++){const k=i%p,v=r[k];r[k]=.4982*(v+r[(k+1)%p]);notes[(s+i)%N]+=v*.42}});
+const raw=new Float32Array(N),cl=new Float32Array(N),cr=new Float32Array(N);
+{let lo=0,w=0;for(let i=0;i<N;i++){lo+=(notes[i]-lo)*.08;w+=((Math.random()*2-1)-w)*.004;raw[i]=(notes[i]-lo)*.6+Math.sin(i/SR*314.16)*.09+Math.sin(i/SR*942.5)*.04+(Math.random()*2-1)*.055+w*1.6}
+ for(const[d,o]of[[cl,0],[cr,131]]){const c=[1557,1777,2003].map(n=>new Float32Array(n+o)),z=[0,0,0];for(let pass=0;pass<2;pass++)for(let i=0;i<N;i++){let v=0;c.forEach((b,j)=>{const k=i%b.length,q=b[k];z[j]+=(q-z[j])*.45;b[k]=notes[i]*.3+z[j]*.8;v+=q});d[i]=Math.tanh((notes[i]+v*.3)*1.15)*.75}}}
+const P=110,peaks=d=>Array.from({length:P},(_,k)=>{let m=0;for(let i=k*N/P|0;i<(k+1)*N/P-1;i+=3)m=Math.max(m,Math.abs(d[i]));return m}),pr=peaks(raw),pc=peaks(cl);
+let src,ga,gb,t0=0,fin=false,mixv=0;
+const ab=$('ab'),ax=ab.getContext('2d');
+function drawAB(){const w=ab.clientWidth*2,h=ab.clientHeight*2;if(ab.width!==w||ab.height!==h){ab.width=w;ab.height=h}ax.clearRect(0,0,w,h);const at=src?(ac.currentTime-t0)%LEN/LEN:-1,bw=w/P;
+ for(let k=0;k<P;k++){const v=(pr[k]*(1-mixv)+pc[k]*mixv)*h*.92+4;ax.fillStyle=k/P<at?'#ffcb3d':mixv>.5?'#ff906c':'#7fa5a9';ax.fillRect(k*bw,(h-v)/2,bw*.62,v)}}
+const NOTE=['Mains hum, hiss and wind rumble, and a thin guitar sitting behind them.','Noise removed, low end restored, levels evened out and the guitar placed in a room.'];
+const pick=f=>{fin=f;$('raw').setAttribute('aria-pressed',!f);$('fin').setAttribute('aria-pressed',f);$('abnote').textContent=NOTE[+f]+' Demo generated in your browser.';if(src){ga.gain.setTargetAtTime(f?0:1,ac.currentTime,.03);gb.gain.setTargetAtTime(f?1:0,ac.currentTime,.03)}};
+function stopAB(){if(src){src.forEach(s=>s.stop());src=null}$('abplay').textContent='Play the guitar'}
+$('abplay').onclick=()=>{if(src)return stopAB();audio();if(on)setOn(false);
+ const m=ch=>{const b=ac.createBuffer(ch.length,N,SR);ch.forEach((d,i)=>b.getChannelData(i).set(d));const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s};
+ ga=node('Gain',{gain:fin?0:1});gb=node('Gain',{gain:fin?1:0});src=[m([raw]),m([cl,cr])];chain(src[0],ga,abBus);chain(src[1],gb,abBus);t0=ac.currentTime+.05;src.forEach(s=>s.start(t0));$('abplay').textContent='Stop'};
+$('raw').onclick=()=>pick(false);$('fin').onclick=()=>pick(true);pick(false);
+const abRO=new ResizeObserver(drawAB);abRO.observe(ab);
+
+/* enquiry */
+const MAIL='hello@matthewhassett.com',msg=()=>`Hi,\n\nI'm looking for: ${$('kind').value}\nWhen: ${$('when').value||'Not fixed yet'}\n\n${$('more').value}`;
+$('brief').onsubmit=e=>{e.preventDefault();location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Sound enquiry: '+$('kind').value)}&body=${encodeURIComponent(msg())}`;$('sent').textContent=`If your email app didn't open, copy the message and send it to ${MAIL}.`};
+$('copy').onclick=()=>navigator.clipboard.writeText(msg()).then(()=>$('sent').textContent=`Copied. Send it to ${MAIL}.`,()=>$('sent').textContent=`Copying was blocked. Please write to ${MAIL}.`);
+const hot=window.claude?.hot,F=['kind','when','more'];hot?.snapshot?.(()=>({f:F.map(i=>$(i).value)}));hot?.ready?.(d=>d?.f?.forEach((v,i)=>$(F[i]).value=v));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
